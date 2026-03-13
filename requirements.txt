@@ -2,4 +2,6 @@ pandas
 numpy
 scikit-learn
 streamlit
-joblibpython engine.p
+joblib
+flask
+gunicorn
