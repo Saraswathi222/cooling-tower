@@ -1,0 +1,56 @@
+<!DOCTYPE html><html><head><title>Cooling Tower AI Monitoring System</title><link rel="stylesheet" href="/static/style.css"></head><body><h1>Cooling Tower AI Monitoring System</h1><form action="/analyze" method="post"><h3>Input Parameters</h3><label>COC</label>
+<input type="number" step="0.1" name="COC" required>
+
+<label>pH</label>
+<input type="number" step="0.1" name="pH" required>
+
+<label>Calcium (ppm)</label>
+<input type="number" name="calcium" required>
+
+<label>Alkalinity (ppm)</label>
+<input type="number" name="alkalinity" required>
+
+<label>Silica (ppm)</label>
+<input type="number" name="silica" required>
+
+<label>Temperature (°C)</label>
+<input type="number" step="0.1" name="temperature" required>
+
+<label>ORP</label>
+<input type="number" name="ORP" required>
+
+<label>Turbidity (NTU)</label>
+<input type="number" step="0.1" name="turbidity" required>
+
+<br><br>
+
+<button type="submit">Analyze System</button>
+
+</form>{% if prediction %}
+
+<hr><h2>Predicted Chemistry</h2><ul>
+<li>Conductivity: {{ prediction.conductivity }}</li>
+<li>TDS: {{ prediction.TDS }}</li>
+<li>Chloride: {{ prediction.chloride }}</li>
+<li>Sulfate: {{ prediction.sulfate }}</li>
+<li>Magnesium: {{ prediction.magnesium }}</li>
+<li>Water Hardness: {{ prediction.water_hardness }}</li>
+<li>Clarity Index: {{ prediction.clarity }}</li>
+</ul><h2>Chemical Indexes</h2><p><b>LSI:</b> {{ LSI }}</p>
+<p><b>Larson Index:</b> {{ Larson }}</p><h2>Risks Detected</h2><ul>
+{% for r in risks %}
+<li>{{ r }}</li>
+{% endfor %}
+</ul><h2>Treatment Recommendation</h2><ul>
+{% for t in treatment %}
+<li><b>Problem:</b> {{ t.problem }} <br>
+<b>Chemical:</b> {{ t.chemical }} <br>
+<b>Dosage:</b> {{ t.dosage_ppm }} ppm <br>
+<b>Action:</b> {{ t.action }}
+
+</li>
+<br>
+{% endfor %}
+</ul>{% endif %}
+
+</body></html>
